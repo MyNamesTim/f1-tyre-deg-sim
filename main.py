@@ -1,5 +1,4 @@
 import math
-import tkinter as tk
 
 baseTime = float(input("Base lap time on fresh tyres "))
 laps = int(input("Number of laps "))
