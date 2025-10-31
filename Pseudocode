@@ -1,0 +1,30 @@
+// INPUTS
+PROMPT "Enter the base lap time (in seconds) on fresh tires (BaseTime):"
+READ BaseTime AS FLOAT
+PROMPT "Enter the amount of laps in the stint (Laps):"
+READ Laps AS INTEGER
+PROMPT "Enter the degradation rate (in seconds lost per lap) (DegRate):"
+READ DegRate AS FLOAT
+
+// PROCESSING
+// The degradation happens over time. The first lap (Lap 1) has 0 degradation.
+// The degradation increases from Lap 2 and after.
+// For a stint of N laps, the degradation is applied N-1 times (for example, in a stint of 15 laps, the degradation is applied 14 times).
+
+// Calculate the time of the last lap (nth lap)
+// LastLapTime = BaseTime + ((Laps-1)*DegRate)
+LastLapTime = BaseTime + ((Laps-1)*DegRate)
+
+// Calculate total time lost to degradation
+// The total degradation is the sum of all of the time lost on each lap (0, DegRate, 2*DegRate, (N-1)*DegRate)
+// TotalTimeLost = DegRate * (0 + 1 + 2 + (Laps - 1))
+// The sum of 0 to (n-1) is given by arithmetic progression formula n*(n+1)/2, where n = (Laps - 1)
+DegFactor = (Laps-1)*Laps/2
+TotalTimeLost = DegRate*DegFactor
+
+// OUTPUT
+DISPLAY "Stint Length: "+Laps+" Laps"
+DISPLAY "Degradation Rate: "+DegRate+" seconds/lap"
+DISPLAY "Time of First Lap (Lap 1): "+BaseTime+" seconds"
+DISPLAY "Time of Last Lap (Lap " + Laps + "): "+LastLapTime+" seconds"
+DISPLAY "Total time lost due to tire degradation this stint: "+TotalTimeLost+" seconds"
